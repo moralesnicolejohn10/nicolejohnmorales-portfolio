@@ -4,7 +4,7 @@ A personal portfolio website for entry-level IT support roles. It presents my ba
 
 Built as the finals project for **IT 110 Web Systems and Technologies** at Caraga State University.
 
-**Live site:** https://REPLACE-WITH-YOUR-VERCEL-LINK.vercel.app
+**Live site:** nicolejohnmorales-portfolio.vercel.app
 
 <!-- Add screenshots here after you take them, for example:
 ![Desktop view](screenshots/desktop.png)
@@ -68,8 +68,8 @@ No build step is needed.
 2. Open `index.html` in a browser, or use the **Live Server** extension in VS Code.
 
 ```
-git clone https://github.com/REPLACE-USERNAME/REPLACE-REPO-NAME.git
-cd REPLACE-REPO-NAME
+git clone https://github.com/moralesnicolejohn10/nicolejohnmorales-portfolio.git
+cd nicolejohnmorales-portfolio.git
 ```
 
 ## Deployment
