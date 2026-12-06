@@ -6,10 +6,10 @@ Built as the finals project for **IT 110 Web Systems and Technologies** at Carag
 
 **Live site:** nicolejohnmorales-portfolio.vercel.app
 
-<!-- Add screenshots here after you take them, for example:
+Add screenshots here after you take them, for example:
 ![Desktop view](screenshots/desktop.png)
 ![Phone view](screenshots/phone.png)
--->
+
 
 ## Who it is for
 
