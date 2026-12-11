@@ -51,3 +51,71 @@ copyBtn.addEventListener('click', async () => {
   }
   setTimeout(() => { copyMsg.textContent = ''; }, 3000);
 });
+
+// ---------- Certificate modal ----------
+const certModal = document.getElementById('certModal');
+const certBackdrop = document.getElementById('certBackdrop');
+const certCloseBtn = document.getElementById('certCloseBtn');
+const certModalTitle = document.getElementById('certModalTitle');
+const certModalBody = document.getElementById('certModalBody');
+const certTriggers = document.querySelectorAll('.cert-trigger');
+
+let lastCertTrigger = null;
+
+function openCertModal(fileUrl, title, triggerEl) {
+  if (!certModal || !certModalBody || !certModalTitle) return;
+  lastCertTrigger = triggerEl || null;
+  certModalTitle.textContent = title || 'Certificate Preview';
+
+  const isImage = /\.(png|jpe?g|webp|gif)$/i.test(fileUrl);
+  certModalBody.innerHTML = '';
+
+  if (isImage) {
+    const img = document.createElement('img');
+    img.src = fileUrl;
+    img.alt = `${title || 'Certificate'} preview`;
+    img.className = 'cert-preview-img';
+    certModalBody.appendChild(img);
+  } else {
+    const frame = document.createElement('iframe');
+    frame.src = fileUrl;
+    frame.title = `${title || 'Certificate'} PDF preview`;
+    frame.className = 'cert-preview-frame';
+    certModalBody.appendChild(frame);
+  }
+
+  certModal.hidden = false;
+  certModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  if (certCloseBtn) certCloseBtn.focus();
+}
+
+function closeCertModal() {
+  if (!certModal || certModal.hidden) return;
+  certModal.hidden = true;
+  certModal.setAttribute('aria-hidden', 'true');
+  if (certModalBody) certModalBody.innerHTML = '';
+  document.body.style.overflow = '';
+  if (lastCertTrigger) {
+    lastCertTrigger.focus();
+    lastCertTrigger = null;
+  }
+}
+
+certTriggers.forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    const url = link.dataset.cert || link.getAttribute('href');
+    const title = link.dataset.title || 'Certificate Preview';
+    openCertModal(url, title, link);
+  });
+});
+
+if (certCloseBtn) certCloseBtn.addEventListener('click', closeCertModal);
+if (certBackdrop) certBackdrop.addEventListener('click', closeCertModal);
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && certModal && !certModal.hidden) {
+    closeCertModal();
+  }
+});

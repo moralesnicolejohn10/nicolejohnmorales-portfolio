@@ -156,7 +156,7 @@
             <p class="org">TESDA</p>
             <p class="meta">July 2024</p>
             <p>National certification in installing and configuring computer systems, setting up networks and servers, and maintaining and repairing computer systems and networks.</p>
-            <a class="link" href="certificates/CSS - NC II.pdf" target="_blank" rel="noopener noreferrer">View certificate</a>
+            <a class="link cert-trigger" href="certificates/CSS - NC II.pdf" data-cert="certificates/CSS - NC II.pdf" data-title="Computer Systems Servicing NC II">View certificate</a>
           </article>
 
           <article class="card">
@@ -172,7 +172,7 @@
             <p class="org">APNIC Academy</p>
             <p class="meta">January 2026</p>
             <p>Introduction to IPv6, including its address structure, how it differs from IPv4, and the basics of IPv6 addressing and protocols.</p>
-            <a class="link" href="certificates/MORALES_APNIC CERT.pdf" target="_blank" rel="noopener noreferrer">View certificate</a>
+            <a class="link cert-trigger" href="certificates/MORALES_APNIC CERT.pdf" data-cert="certificates/MORALES_APNIC CERT.pdf" data-title="IPv6 Fundamentals Course">View certificate</a>
           </article>
 
           <article class="card">
@@ -180,7 +180,7 @@
             <p class="org">Sololearn</p>
             <p class="meta">September 2026</p>
             <p>Beginner course on how HTML structures a web page, covering the basics such as headings, comments, and HTML5 elements.</p>
-            <a class="link" href="certificates/INTRO-TO-HTML-CERT.pdf" target="_blank" rel="noopener noreferrer">View certificate</a>
+            <a class="link cert-trigger" href="certificates/INTRO-TO-HTML-CERT.pdf" data-cert="certificates/INTRO-TO-HTML-CERT.pdf" data-title="Introduction to HTML">View certificate</a>
           </article>
 
           <article class="card">
@@ -188,7 +188,7 @@
             <p class="org">Sololearn</p>
             <p class="meta">October 2026</p>
             <p>Beginner course on styling web pages with CSS, including selectors, properties, and layout techniques.</p>
-            <a class="link" href="certificates/INTRO-TO-CSS-CERT.pdf" target="_blank" rel="noopener noreferrer">View certificate</a>
+            <a class="link cert-trigger" href="certificates/INTRO-TO-CSS-CERT.pdf" data-cert="certificates/INTRO-TO-CSS-CERT.pdf" data-title="Introduction to CSS">View certificate</a>
           </article>
 
           <article class="card">
@@ -196,7 +196,7 @@
             <p class="org">Sololearn</p>
             <p class="meta">October 2026</p>
             <p>Beginner course on JavaScript programming basics, including variables and functions.</p>
-            <a class="link" href="certificates/INTRO-TO-JAVASCRIPT.pdf" target="_blank" rel="noopener noreferrer">View certificate</a>
+            <a class="link cert-trigger" href="certificates/INTRO-TO-JAVASCRIPT.pdf" data-cert="certificates/INTRO-TO-JAVASCRIPT.pdf" data-title="Introduction to JavaScript">View certificate</a>
           </article>
         </div>
       </div>
@@ -396,6 +396,18 @@
         </div>
       </div>
     </section>
+
+    <!-- CERTIFICATE MODAL -->
+    <div class="cert-modal" id="certModal" hidden aria-hidden="true">
+      <div class="cert-backdrop" id="certBackdrop"></div>
+      <div class="cert-dialog" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+        <div class="cert-header">
+          <h3 id="certModalTitle">Certificate Preview</h3>
+          <button class="cert-close" id="certCloseBtn" type="button" aria-label="Close certificate preview">&times;</button>
+        </div>
+        <div class="cert-body" id="certModalBody"></div>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
